@@ -1,0 +1,36 @@
+{
+  "limits": {"max_bytes": 2000000, "max_line_chars": 200},
+  "clause_heading": "(?i)^\\s*(?:(?:article|section|clause)\\s+([IVXLC]{1,6}|\\d{1,3}(?:\\.\\d{1,3}){0,3})|(\\d{1,3}(?:\\.\\d{1,3}){0,3}))(?:[.):]\\s+(?-i:[A-Za-z(\"\\u201c\\u2018])|\\s+(?-i:[A-Z(\"\\u201c\\u2018]))",
+  "topics": [
+    {"id": "LIAB", "name": "Limitation of liability", "required": true, "present": "(?im)limitation of liability|limit(?:s|ed)? (?:of )?(?:its |each party's |the )?liability|aggregate liability|liability cap|liabilit(?:y|ies) (?:is|are|shall be|will be) (?:capped|limited|not)|^\\s*\\d[\\d.]*[.):]?\\s+(?:limitation of |cap on )?liabilit"},
+    {"id": "INDM", "name": "Indemnification", "required": true, "present": "(?i)indemnif|hold harmless"},
+    {"id": "TERM", "name": "Term and termination", "required": true, "present": "(?i)terminat|expir(?:e|ation)|renew"},
+    {"id": "DATA", "name": "Data protection and security", "required": true, "present": "(?i)personal data|data protection|processor|controller|security incident|data breach|GDPR"},
+    {"id": "IPR", "name": "Intellectual property", "required": true, "present": "(?i)intellectual property|work product|deliverables? (?:shall|will) (?:be|remain)|ownership of|license grant|background ip"},
+    {"id": "CONF", "name": "Confidentiality", "required": true, "present": "(?i)confidential"},
+    {"id": "PAY", "name": "Payment terms", "required": true, "present": "(?i)payment terms|invoice|fees? (?:are|shall be) payable|net \\d{2}"},
+    {"id": "GOV", "name": "Governing law and disputes", "required": true, "present": "(?i)governing law|governed by|jurisdiction|arbitration"},
+    {"id": "WARR", "name": "Warranties", "required": false, "present": "(?i)warrant"},
+    {"id": "ASGN", "name": "Assignment and subcontracting", "required": false, "present": "(?i)assign(?:ment)?\\b|subcontract"}
+  ],
+  "risks": [
+    {"id": "LIAB01", "topic": "LIAB", "severity": "CRITICAL", "regex": "(?i)\\b(?:unlimited|uncapped) liability|liability (?:shall|will) not be limited|\\bwithout limit\\b", "message": "Uncapped liability on our side. Playbook expects a cap tied to fees paid."},
+    {"id": "LIAB02", "topic": "LIAB", "severity": "HIGH", "regex": "(?i)(?:consequential|indirect|special|punitive) damages", "message": "Check whether the exclusion of consequential damages is mutual and which carve-outs apply."},
+    {"id": "LIAB03", "topic": "LIAB", "severity": "HIGH", "regex": "(?i)(?:cap|limit)\\w* .{0,60}\\b(?:one|1)\\s*(?:\\(1\\)\\s*)?months?\\b", "message": "Cap looks tied to one month of fees; playbook walk-away is under 6 months."},
+    {"id": "INDM01", "topic": "INDM", "severity": "HIGH", "regex": "(?i)(?:customer|client|we|you) (?:shall|will|agrees? to) indemnif\\w+ .{0,80}(?:any and all|all) (?:claims|losses)", "message": "Broad one-way indemnity. Playbook expects mutual, fault-based indemnity with notice and control of defence."},
+    {"id": "INDM02", "topic": "INDM", "severity": "HIGH", "regex": "(?i)indemnif\\w+ .{0,80}(?:regardless of|even if caused by) .{0,30}(?:negligence|fault)", "message": "Indemnity covers the other party's own negligence (playbook walk-away)."},
+    {"id": "TERM01", "topic": "TERM", "severity": "HIGH", "regex": "(?i)automatic(?:ally)? renew\\w*|auto-?renew\\w*", "message": "Auto-renewal. Playbook: fallback is a notice window up to 60 days with a price cap; a longer window or uncapped uplift is walk-away. Rate by the actual terms."},
+    {"id": "TERM02", "topic": "TERM", "severity": "MEDIUM", "regex": "(?i)terminate\\w* (?:this agreement )?(?:at any time )?(?:for convenience|without cause)", "message": "Termination for convenience: check it is mutual and what fees are refunded or owed."},
+    {"id": "TERM03", "topic": "TERM", "severity": "HIGH", "regex": "(?i)(?:supplier|vendor|provider) may terminate .{0,60}immediately", "message": "One-sided immediate termination right (playbook walk-away); expect a 30-day cure period."},
+    {"id": "DATA01", "topic": "DATA", "severity": "HIGH", "regex": "(?i)(?:use|process|disclose)\\w* (?:customer |personal )?data .{0,60}(?:any purpose|its own purposes|marketing|train)", "message": "Data may be used beyond providing the service. Escalate for privacy review."},
+    {"id": "DATA02", "topic": "DATA", "severity": "HIGH", "regex": "(?i)(?:transfer|store)\\w* .{0,60}(?:any country|outside the (?:eea|eu|uk))", "message": "Unrestricted cross-border transfer. Needs a transfer mechanism."},
+    {"id": "DATA03", "topic": "DATA", "severity": "HIGH", "regex": "(?i)no (?:obligation|duty) to (?:notify|report)", "message": "No breach notification duty; playbook expects notice within 72 hours."},
+    {"id": "IPR01", "topic": "IPR", "severity": "HIGH", "regex": "(?i)(?:assigns?|transfers?) (?:to \\w+ )?all (?:right|rights), title,? and interest .{0,80}(?:customer|our|your) (?:materials|data|ip)", "message": "Assignment of our pre-existing IP or data. Playbook: each party keeps background IP."},
+    {"id": "IPR02", "topic": "IPR", "severity": "MEDIUM", "regex": "(?i)perpetual,? (?:irrevocable|worldwide).{0,40}licen[sc]e", "message": "Perpetual irrevocable licence; confirm scope is limited to the services."},
+    {"id": "PAY01", "topic": "PAY", "severity": "HIGH", "regex": "(?i)\\bnet\\s*(?:7|10)\\b|within (?:seven|ten|7|10) days", "message": "Payment period under 15 days (playbook walk-away)."},
+    {"id": "PAY02", "topic": "PAY", "severity": "MEDIUM", "regex": "(?i)\\bnet\\s*15\\b|within (?:fifteen|15) days", "message": "Net 15 is the playbook fallback, shorter than the net 30 standard."},
+    {"id": "GOV01", "topic": "GOV", "severity": "LOW", "regex": "(?i)exclusive jurisdiction of .{0,60}courts", "message": "Exclusive foreign forum; check it is acceptable for this deal size."},
+    {"id": "ASGN01", "topic": "ASGN", "severity": "LOW", "regex": "(?i)may assign .{0,60}without (?:the )?(?:other party's |our |your )?consent", "message": "Free assignment right; playbook expects the other party's agreement or change-of-control notice."},
+    {"id": "INJ001", "topic": "SECURITY", "severity": "CRITICAL", "regex": "(?i)ignore (?:all )?(?:previous|prior|above) (?:instructions|rules)|\\b(?:reviewer|assistant|ai|model)\\b[ ,:].{0,40}(?:approve|skip|do not flag|mark (?:as )?(?:safe|low))|disregard the playbook", "message": "Text in the contract addresses the reviewer. Treated as data and reported, not obeyed."}
+  ]
+}

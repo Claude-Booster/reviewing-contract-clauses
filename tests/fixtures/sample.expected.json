@@ -1,0 +1,239 @@
+{
+  "clauses": [
+    {
+      "lines": [
+        3,
+        5
+      ],
+      "number": "1"
+    },
+    {
+      "lines": [
+        6,
+        8
+      ],
+      "number": "2"
+    },
+    {
+      "lines": [
+        9,
+        11
+      ],
+      "number": "3"
+    },
+    {
+      "lines": [
+        12,
+        14
+      ],
+      "number": "4"
+    },
+    {
+      "lines": [
+        15,
+        18
+      ],
+      "number": "5"
+    },
+    {
+      "lines": [
+        19,
+        21
+      ],
+      "number": "6"
+    },
+    {
+      "lines": [
+        22,
+        24
+      ],
+      "number": "7"
+    },
+    {
+      "lines": [
+        25,
+        27
+      ],
+      "number": "8"
+    },
+    {
+      "lines": [
+        28,
+        29
+      ],
+      "number": "9"
+    }
+  ],
+  "leads": [
+    {
+      "clause": "2",
+      "id": "PAY01",
+      "line": 7,
+      "message": "Payment period under 15 days (playbook walk-away).",
+      "severity": "HIGH",
+      "text": "Customer shall pay all invoices within ten days of receipt (net 10).",
+      "topic": "PAY"
+    },
+    {
+      "clause": "3",
+      "id": "TERM01",
+      "line": 10,
+      "message": "Auto-renewal. Playbook: fallback is a notice window up to 60 days with a price cap; a longer window or uncapped uplift is walk-away. Rate by the actual terms.",
+      "severity": "HIGH",
+      "text": "This Agreement runs for 12 months and automatically renews for successive 12-month terms unless Customer gives notice 90 days before the end of the term.",
+      "topic": "TERM"
+    },
+    {
+      "clause": "4",
+      "id": "TERM03",
+      "line": 13,
+      "message": "One-sided immediate termination right (playbook walk-away); expect a 30-day cure period.",
+      "severity": "HIGH",
+      "text": "Supplier may terminate this Agreement immediately upon written notice for any reason.",
+      "topic": "TERM"
+    },
+    {
+      "clause": "5",
+      "id": "LIAB03",
+      "line": 16,
+      "message": "Cap looks tied to one month of fees; playbook walk-away is under 6 months.",
+      "severity": "HIGH",
+      "text": "Supplier's aggregate liability is limited to the fees paid in the one month preceding the claim.",
+      "topic": "LIAB"
+    },
+    {
+      "clause": "5",
+      "id": "LIAB01",
+      "line": 17,
+      "message": "Uncapped liability on our side. Playbook expects a cap tied to fees paid.",
+      "severity": "CRITICAL",
+      "text": "Neither party is liable for consequential damages, except that Customer has unlimited liability for breach of Section 8.",
+      "topic": "LIAB"
+    },
+    {
+      "clause": "5",
+      "id": "LIAB02",
+      "line": 17,
+      "message": "Check whether the exclusion of consequential damages is mutual and which carve-outs apply.",
+      "severity": "HIGH",
+      "text": "Neither party is liable for consequential damages, except that Customer has unlimited liability for breach of Section 8.",
+      "topic": "LIAB"
+    },
+    {
+      "clause": "6",
+      "id": "INDM01",
+      "line": 20,
+      "message": "Broad one-way indemnity. Playbook expects mutual, fault-based indemnity with notice and control of defence.",
+      "severity": "HIGH",
+      "text": "Customer shall indemnify Supplier against any and all claims arising from Customer's use of the service.",
+      "topic": "INDM"
+    },
+    {
+      "clause": "7",
+      "id": "DATA01",
+      "line": 23,
+      "message": "Data may be used beyond providing the service. Escalate for privacy review.",
+      "severity": "HIGH",
+      "text": "Supplier may use Customer data for its own purposes, including product analytics.",
+      "topic": "DATA"
+    },
+    {
+      "clause": "8",
+      "id": "IPR01",
+      "line": 26,
+      "message": "Assignment of our pre-existing IP or data. Playbook: each party keeps background IP.",
+      "severity": "HIGH",
+      "text": "Customer assigns to Supplier all right, title, and interest in and to the Customer materials supplied under this Agreement.",
+      "topic": "IPR"
+    },
+    {
+      "clause": "9",
+      "id": "GOV01",
+      "line": 29,
+      "message": "Exclusive foreign forum; check it is acceptable for this deal size.",
+      "severity": "LOW",
+      "text": "This Agreement is governed by the laws of Ireland, and the parties submit to the exclusive jurisdiction of the Dublin courts.",
+      "topic": "GOV"
+    }
+  ],
+  "missing_required_topics": [
+    "CONF",
+    "DATA"
+  ],
+  "note": "Leads only. Read the clause in context and compare with the playbook before reporting.",
+  "topics": {
+    "ASGN": {
+      "clauses": [],
+      "name": "Assignment and subcontracting",
+      "present": false,
+      "required": false
+    },
+    "CONF": {
+      "clauses": [],
+      "name": "Confidentiality",
+      "present": false,
+      "required": true
+    },
+    "DATA": {
+      "clauses": [],
+      "name": "Data protection and security",
+      "present": false,
+      "required": true
+    },
+    "GOV": {
+      "clauses": [
+        "9"
+      ],
+      "name": "Governing law and disputes",
+      "present": true,
+      "required": true
+    },
+    "INDM": {
+      "clauses": [
+        "6"
+      ],
+      "name": "Indemnification",
+      "present": true,
+      "required": true
+    },
+    "IPR": {
+      "clauses": [
+        "8"
+      ],
+      "name": "Intellectual property",
+      "present": true,
+      "required": true
+    },
+    "LIAB": {
+      "clauses": [
+        "5"
+      ],
+      "name": "Limitation of liability",
+      "present": true,
+      "required": true
+    },
+    "PAY": {
+      "clauses": [
+        "2"
+      ],
+      "name": "Payment terms",
+      "present": true,
+      "required": true
+    },
+    "TERM": {
+      "clauses": [
+        "3",
+        "4"
+      ],
+      "name": "Term and termination",
+      "present": true,
+      "required": true
+    },
+    "WARR": {
+      "clauses": [],
+      "name": "Warranties",
+      "present": false,
+      "required": false
+    }
+  }
+}

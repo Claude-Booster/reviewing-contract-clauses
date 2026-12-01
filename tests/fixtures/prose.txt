@@ -1,0 +1,2 @@
+This is a plain paragraph with no numbered clause headings at all.
+It just keeps talking.

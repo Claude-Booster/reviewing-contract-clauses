@@ -1,0 +1,25 @@
+SERVICES AGREEMENT (synthetic sample, balanced terms)
+
+1. Fees and Payment
+Customer shall pay invoices within thirty days (net 30).
+
+2. Term and Termination
+The term is 12 months. Either party may terminate for material breach uncured after 30 days.
+
+3. Limitation of Liability
+Each party's aggregate liability is capped at the fees paid in the preceding 12 months.
+
+4. Indemnification
+Each party shall indemnify the other against third-party claims caused by its own breach, subject to prompt notice.
+
+5. Data Protection
+Supplier acts as processor of personal data, uses it only to provide the service, and notifies Customer of a data breach within 72 hours.
+
+6. Intellectual Property
+Each party keeps its background IP. Deliverables are owned by Customer.
+
+7. Confidentiality
+Each party keeps the other's confidential information secret for five years.
+
+8. Governing Law
+This Agreement is governed by the laws of England and Wales.

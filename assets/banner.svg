@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-labelledby="t d">
+  <title id="t">Reviewing Contract Clauses</title>
+  <desc id="d">Banner: a contract is reviewed against a playbook into risk-ranked findings</desc>
+  <rect width="900" height="220" fill="#1c2430"/>
+  <rect x="0" y="0" width="12" height="220" fill="#c9a24b"/>
+  <text x="48" y="86" font-family="Georgia, serif" font-size="34" fill="#f5f0e6">Reviewing Contract Clauses</text>
+  <text x="48" y="124" font-family="Verdana, sans-serif" font-size="16" fill="#b9c3cf">Playbook-based first-pass screen.</text>
+  <text x="48" y="148" font-family="Verdana, sans-serif" font-size="16" fill="#b9c3cf">Read-only. Counsel decides.</text>
+  <text x="48" y="190" font-family="Consolas, monospace" font-size="14" fill="#c9a24b">#legal #agent-skills #secure-by-default #reasoning</text>
+  <g font-family="Consolas, monospace" font-size="14">
+    <rect x="570" y="40" width="300" height="30" rx="4" fill="#7a1f2b"/>
+    <text x="584" y="60" fill="#fbe9e9">CRITICAL  unlimited liability</text>
+    <rect x="570" y="80" width="300" height="30" rx="4" fill="#8a5a12"/>
+    <text x="584" y="100" fill="#fdf1dc">HIGH      one-way indemnity</text>
+    <rect x="570" y="120" width="300" height="30" rx="4" fill="#2f5d73"/>
+    <text x="584" y="140" fill="#e3f1f7">MEDIUM    net 15 payment</text>
+    <rect x="570" y="160" width="300" height="30" rx="4" fill="#3b4a56"/>
+    <text x="584" y="180" fill="#dfe6ec">LOW       foreign forum</text>
+  </g>
+</svg>
