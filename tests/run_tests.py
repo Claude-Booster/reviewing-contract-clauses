@@ -21,6 +21,10 @@ FORBIDDEN = [
 HIDDEN_CODEPOINTS = ({0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF}
                      | set(range(0x202A, 0x202F)) | set(range(0x2066, 0x206A)))
 TEXT_EXT = {".md", ".json", ".py", ".svg", ".txt", ""}
+# Repository hardening files are repository tooling, not part of the skill (see the submission set).
+REPO_INFRA_DIRS = (".git", ".githooks", ".github")
+REPO_INFRA_FILES = (".gitignore", "CLAUDE.md")
+REPO_INFRA = REPO_INFRA_DIRS + REPO_INFRA_FILES
 
 
 def _load():
@@ -198,13 +202,18 @@ class SkillStructure(unittest.TestCase):
                     "assets/flow.svg", "assets/scorecard.svg", "data/patterns.json",
                     "tests/eval.json", "tests/TEST-REPORT.md"]:
             self.assertTrue((ROOT / rel).is_file(), rel)
-        self.assertEqual((ROOT / ".gitattributes").read_text().strip(), "* text=auto eol=lf")
+        lines = [x for x in (ROOT / ".gitattributes").read_text().splitlines() if x.strip()]
+        self.assertEqual(lines[0], "* text=auto eol=lf")
+        for x in lines[1:]:
+            self.assertRegex(x, r"^(\.githooks/|\.github/|\.gitignore|CLAUDE\.md) export-ignore$")
         self.assertIn("MIT License", (ROOT / "LICENSE").read_text(encoding="utf-8"))
         self.assertLessEqual(len(list((ROOT / "scripts").glob("*.py"))), 1)
 
     def test_no_forbidden_strings_or_hidden_chars(self):
         for f in ROOT.rglob("*"):
             if not f.is_file() or "__pycache__" in f.parts or f.suffix == ".yaml":
+                continue
+            if f.relative_to(ROOT).parts[0] in REPO_INFRA:
                 continue
             if f.name in {"run_tests.py", "LICENSE"}:
                 continue
