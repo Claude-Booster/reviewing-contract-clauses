@@ -4,7 +4,7 @@
 
 A playbook-based first-pass contract screen: every key clause is compared with your standard, deviations and missing protections are ranked by risk, and approved fallback wording is proposed. Read-only, advisory, counsel decides.
 
-Badges (text): license MIT | tools Read, Grep, Glob | maturity beta | scan LOW | deployment local-first
+Badges (text): license MIT | tools Read, Grep, Glob | maturity beta | scan 0 findings SAFE | deployment local-first
 
 #legal #claude-code #agent-skills #secure-by-default #enterprise #automation #reasoning #productivity
 
